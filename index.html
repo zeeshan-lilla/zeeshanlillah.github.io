@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zeeshan Lilla . Portfolio</title>
+  <meta name="description" content="Personal portfolio of Muhammad Zeeshan Naseer Lilla . storyteller, digital creator, and entrepreneur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-soft: #0d0f14;
+      --card: #0f1117;
+      --accent: #e0b26b;
+      --accent-soft: rgba(224,178,107,0.12);
+      --accent-strong: #f5cf88;
+      --text: #f5f5f5;
+      --muted: #9ca3af;
+      --border-subtle: rgba(148,163,184,0.22);
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.55);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --max-width: 1040px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #111827 0, #020617 42%, #000 100%);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 28px 18px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 32px 12px 64px;
+      }
+    }
+
+    .shell {
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.09), transparent 52%),
+                  linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.99));
+      border-radius: 32px;
+      padding: 18px 18px 28px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(24px);
+    }
+
+    @media (min-width: 768px) {
+      .shell {
+        padding: 22px 24px 32px;
+      }
+    }
+
+    .shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(248,250,252,0.12), transparent 60%),
+        radial-gradient(circle at 88% 6%, rgba(234,179,8,0.14), transparent 56%);
+      opacity: 0.55;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .shell-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      padding: 2px;
+      background: conic-gradient(from 140deg, #fbbf24, #fb923c, #22c55e, #38bdf8, #fbbf24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #facc15, #1f2937);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: #fef9c3;
+    }
+
+    .nav-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .nav-tagline {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(148,163,184,0.45);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34,197,94,0.25);
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .nav-link {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: var(--muted);
+        text-decoration: none;
+        transition: all 0.18s ease-out;
+      }
+
+      .nav-link:hover {
+        border-color: rgba(148,163,184,0.6);
+        color: #e5e7eb;
+        background: rgba(15,23,42,0.9);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr);
+      gap: 22px;
+      margin-bottom: 26px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+        gap: 28px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker span.badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #fde68a, #f59e0b);
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      color: #f9fafb;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease-out;
+      background: transparent;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 10% 0, var(--accent-strong), var(--accent));
+      color: #111827;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.7);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.9);
+      border-color: rgba(148,163,184,0.6);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: #e5e7eb;
+      background: rgba(15,23,42,1);
+    }
+
+    .btn-icon {
+      font-size: 14px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .hero-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-tag {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.9);
+      color: #d1d5db;
+    }
+
+    .hero-right {
+      border-radius: 26px;
+      background: radial-gradient(circle at 30% 0, rgba(250,250,250,0.06), transparent 55%),
+                  linear-gradient(160deg, #020617, #020617 32%, #111827 100%);
+      border: 1px solid rgba(148,163,184,0.55);
+      padding: 16px 16px 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background-image: radial-gradient(circle at 0 0, rgba(248,250,252,0.16), transparent 58%),
+                        radial-gradient(circle at 100% 0, rgba(249,115,22,0.18), transparent 54%);
+      opacity: 0.8;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-right-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(249,250,251,0.4);
+      background: rgba(15,23,42,0.86);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
+      margin-bottom: 12px;
+      color: #e5e7eb;
+      gap: 8px;
+    }
+
+    .hero-stamp-mark {
+      font-size: 16px;
+    }
+
+    .hero-story {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .hero-story strong {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .hero-footnote {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-footnote span {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-two {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.7), rgba(15,23,42,0.96));
+      padding: 14px 14px 16px;
+      box-shadow: 0 12px 26px rgba(15,23,42,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 0 0, rgba(248,250,252,0.1), transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f9fafb;
+      margin: 0;
+    }
+
+    .card-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 10px;
+      color: #e5e7eb;
+      background: rgba(15,23,42,0.9);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .card-body strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-soft {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 11px;
+      color: #d1d5db;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .link-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      color: #e5e7eb;
+      text-decoration: none;
+      background: rgba(15,23,42,0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease-out;
+    }
+
+    .link-chip span.icon {
+      font-size: 13px;
+    }
+
+    .link-chip:hover {
+      border-color: var(--accent);
+      color: #f9fafb;
+      transform: translateY(-1px);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stack-item-label {
+      color: #e5e7eb;
+    }
+
+    .stack-item-value {
+      text-align: right;
+    }
+
+    .stack-item-value span {
+      color: var(--accent-strong);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .timeline {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid rgba(148,163,184,0.4);
+      margin-left: 3px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 14px;
+      padding-bottom: 10px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -4px;
+      top: 3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(251,191,36,0.18);
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .timeline-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .timeline-body {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .badge-soft {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .footer {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148,163,184,0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-link {
+      color: #e5e7eb;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .note strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="shell">
+      <div class="shell-inner">
+        <header class="nav">
+          <div class="nav-left">
+            <div class="avatar-ring">
+              <div class="avatar-inner">
+                ZL
+              </div>
+            </div>
+            <div class="nav-meta">
+              <div class="nav-name">Muhammad Zeeshan Naseer Lilla</div>
+              <div class="nav-tagline">Storyteller . digital creator . entrepreneur</div>
+            </div>
+          </div>
+          <div class="nav-right">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              <span>Building my story in public</span>
+            </div>
+            <nav class="nav-links">
+              <a href="#story" class="nav-link">Story</a>
+              <a href="#work" class="nav-link">Work</a>
+              <a href="#projects" class="nav-link">Projects</a>
+              <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+          </div>
+        </header>
+
+        <section class="hero" id="top">
+          <div class="hero-left">
+            <div class="hero-kicker">
+              <span class="badge">●</span>
+              <span>From Punjab to Chicago . all heart no shortcut</span>
+            </div>
+            <h1 class="hero-title">
+              Turning an immigrant life into a living <span class="hero-highlight">story archive</span>.
+            </h1>
+            <p class="hero-sub">
+              I am Zeeshan . a self made Pakistani storyteller in Chicago documenting the quiet chaos of work . immigration . faith . and starting over. 
+              I use cameras . words . and design to build digital homes for stories that are usually left outside the frame.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://youtube.com/@zeeshanlillavlogs" target="_blank" rel="noopener">
+                <span class="btn-icon">▶</span>
+                Watch my latest story
+              </a>
+              <a class="btn btn-ghost" href="#contact">
+                <span class="btn-icon">✉</span>
+                Say salam and collaborate
+              </a>
+            </div>
+            <div class="hero-meta-row">
+              <div class="hero-meta-label">Current focus</div>
+              <div class="hero-meta-tags">
+                <span class="hero-tag">Digital storytelling and vlogs</span>
+                <span class="hero-tag">Zellinnial . an art and clothing experiment</span>
+                <span class="hero-tag">Masters in digital media</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-right">
+            <div class="hero-right-inner">
+              <div class="hero-stamp">
+                <span class="hero-stamp-mark">✦</span>
+                <span>Origin story . not a polished bio</span>
+              </div>
+              <p class="hero-story">
+                I grew up in Punjab . learned politics in classrooms . then learned life at immigration counters . truck stops . and side hustles in Chicago. 
+                After losing a comfortable corporate job to AI . I went back to my first language . stories . and started building <strong>Zellinnial</strong> . a slow . handmade brand born from heartbreak and stubborn hope.
+              </p>
+              <p class="hero-footnote">
+                Every frame I shoot and every product I design lives inside one promise .
+                <span>No scene is too small if it is honest.</span>
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="story" class="grid grid-two">
+          <article class="card">
+            <div class="card-inner">
+              <div class="card-label">Storyline</div>
+              <div class="card-title-row">
+                <h2 class="card-title">How I became my own case study</h2>
+                <span class="card-tag">Ongoing chapter</span>
+              </div>
+              <p class="card-body">
+                I started as a student of political science in Lahore . moved into marketing . design . and product work . and slowly became the guy who could do a bit of everything for a brand . strategy . content . ads . storytelling. 
+                Then life moved me to the United States . I drove . worked . studied . and kept my camera on.
+              </p>
+              <p class="card-body">
+                Somewhere between trucking shifts and marketing roles . half a million people started following my stories online. 
+                That audience became my courage to study <strong>digital media</strong> properly and turn this messy journey into something teachable . repeatable . and honest.
+              </p>
+              <div class="pill-row">
+                <span class="pill-soft">Born in Punjab . living in Chicago</span>
+                <span class="pill-soft">Five plus years of content and growth marketing</span>
+                <span class="pill-soft">Half a million plus followers across platforms</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="card">
+            <div class="card-inner">
+              <div class="card-label">Quick snapshot</div>
+              <div class="stack">
+                <div class="stack-item">
+                  <div class="stack-item-label">Current studies</div>
+                  <div class="stack-item-value">Masters in digital communication and media arts</div>
+                </div>
+                <div class="stack-item">
+                  <div class="stack-item-label">Core skills</div>
+                  <div class="stack-item-value">Story driven video . short form content . brand building . digital strategy</div>
+                </div>
+                <div class="stack-item">
+                  <div class="stack-item-label">Languages</div>
+                  <div class="stack-item-value">Urdu . Punjabi . English</div>
+                </div>
+                <div class="stack-item">
+                  <div class="stack-item-label">Currently creating for</div>
+                  <div class="stack-item-value"><span>Zellinnial</span> and my personal channels</div>
+                </div>
+                <div class="stack-item">
+                  <div class="stack-item-label">Available for</div>
+                  <div class="stack-item-value">Story led campaigns . brand films . digital collaborations</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="work" class="card">
+          <div class="card-inner">
+            <div class="section-header">
+              <h2 class="section-title">Work and experiments</h2>
+              <p class="section-sub">A few things that shaped how I think about stories . brands . and people.</p>
+            </div>
+
+            <ul class="timeline">
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">Now . Chicago</div>
+                <div class="timeline-title">Zellinnial . a self made art and clothing story</div>
+                <p class="timeline-body">
+                  Hand painted designs . slow made pieces . and digital documentaries about what it means to rebuild your life through art. 
+                  Zellinnial is not just a brand . it is a live journal of losing a job to AI and answering with creativity instead of fear.
+                </p>
+                <div class="badge-row">
+                  <span class="badge-soft">Art direction and design</span>
+                  <span class="badge-soft">Video storytelling</span>
+                  <span class="badge-soft">Community building</span>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">Digital creator . ongoing</div>
+                <div class="timeline-title">Personal storytelling channels</div>
+                <p class="timeline-body">
+                  Short form and long form content in Urdu . Punjabi . and English around immigration . faith . mental health . and work. 
+                  This is where I test hooks . narratives . and emotional design that later become full campaigns for brands.
+                </p>
+                <div class="badge-row">
+                  <span class="badge-soft">Reels and shorts</span>
+                  <span class="badge-soft">Documentary style vlogs</span>
+                  <span class="badge-soft">Hybrid language storytelling</span>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">Past roles . Pakistan and United States</div>
+                <div class="timeline-title">Marketing . social media . and product work</div>
+                <p class="timeline-body">
+                  Managed growth and social for clothing and education brands . led campaigns for medical and tech companies . and tested products with real users. 
+                  Those years gave me structure . systems . and discipline that I now apply to my own projects and to client work.
+                </p>
+                <div class="badge-row">
+                  <span class="badge-soft">Growth marketing</span>
+                  <span class="badge-soft">Content strategy</span>
+                  <span class="badge-soft">Product design and testing</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="projects" class="grid grid-two">
+          <article class="card">
+            <div class="card-inner">
+              <div class="card-label">Projects</div>
+              <div class="card-title-row">
+                <h2 class="card-title">Selected projects and brands</h2>
+                <span class="card-tag">Living portfolio</span>
+              </div>
+              <p class="card-body">
+                I like building things that exist both online and offline . a clothing piece . a short film . a reel that makes someone feel seen . or a service that quietly solves a problem in the background.
+              </p>
+              <div class="pill-row">
+                <span class="pill-soft">Zellinnial . art and apparel</span>
+                <span class="pill-soft">Chicago Cleaning Co</span>
+                <span class="pill-soft">Hashtag Media House</span>
+                <span class="pill-soft">Studvisor . student guidance experiments</span>
+              </div>
+              <div class="card-footer">
+                <span>Ask me about the story behind any of these and I will probably answer with a vlog idea.</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="card">
+            <div class="card-inner">
+              <div class="card-label">Watch . read . listen</div>
+              <p class="card-body">
+                If you want to see how all this actually looks in motion . start here.
+              </p>
+              <div class="link-row">
+                <a class="link-chip" href="https://youtube.com/@zeeshanlillavlogs" target="_blank" rel="noopener">
+                  <span class="icon">▶</span>
+                  YouTube vlogs
+                </a>
+                <a class="link-chip" href="https://www.instagram.com/zeeshan_lilla" target="_blank" rel="noopener">
+                  <span class="icon">◎</span>
+                  Instagram reels
+                </a>
+                <a class="link-chip" href="https://www.facebook.com/ZNLillah" target="_blank" rel="noopener">
+                  <span class="icon">✶</span>
+                  Facebook community
+                </a>
+                <a class="link-chip" href="mailto:zeeshanlillah@yahoo.com?subject=Collaboration with Zeeshan">
+                  <span class="icon">✉</span>
+                  Email for projects
+                </a>
+              </div>
+              <p class="note">
+                I also write in Urdu and Punjabi . sometimes in English . about identity . faith . and the strange comfort of starting over again and again. 
+                Selected writings will live on this site soon as a dedicated section.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="contact" class="card">
+          <div class="card-inner">
+            <div class="section-header">
+              <h2 class="section-title">Work with me</h2>
+              <p class="section-sub">For brands . studios . and humans who care about honest stories.</p>
+            </div>
+            <p class="card-body">
+              If you want to build a campaign that feels like a conversation . not an ad . or if you need someone who understands both the hustle of immigrants and the language of the internet . we should talk.
+            </p>
+            <div class="pill-row">
+              <span class="pill-soft">Story driven video campaigns</span>
+              <span class="pill-soft">Short form content strategy</span>
+              <span class="pill-soft">Brand and founder documentaries</span>
+              <span class="pill-soft">Creative direction for launches</span>
+            </div>
+            <div class="card-footer">
+              <div class="stack">
+                <div class="stack-item">
+                  <div class="stack-item-label">Primary email</div>
+                  <div class="stack-item-value">
+                    <a href="mailto:zeeshanlillah@yahoo.com?subject=Collaboration with Zeeshan" class="footer-link">
+                      zeeshanlillah@yahoo.com
+                    </a>
+                  </div>
+                </div>
+                <div class="stack-item">
+                  <div class="stack-item-label">Best way to pitch</div>
+                  <div class="stack-item-value">
+                    Send two lines about who you are . one line about what you want to make . and one honest line about why it matters.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div>© <span id="year"></span> Zeeshan Lilla . All rights reserved.</div>
+          <div class="footer-links">
+            <a class="footer-link" href="#top">Back to top</a>
+            <a class="footer-link" href="https://www.instagram.com/zeeshan_lilla" target="_blank" rel="noopener">Instagram</a>
+            <a class="footer-link" href="https://youtube.com/@zeeshanlillavlogs" target="_blank" rel="noopener">YouTube</a>
+            <a class="footer-link" href="https://www.facebook.com/ZNLillah" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const yearSpan = document.getElementById("year");
+    if (yearSpan) {
+      yearSpan.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
